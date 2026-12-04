@@ -975,6 +975,10 @@ public class ElExpScanner implements BaseScanner {
                 tmpSymbol = symbol;
                 inNf = true;
                 nfLRCount++;
+                // The buffered first token bypasses the delimiter tracking below when replayed.
+                if (symbol.sym == ExpSymbols.LPAREN) {
+                    nfLRCount++;
+                }
                 return makeSymbol(ExpSymbols.LBRACE, "auto fix => {");
             }
         }

@@ -94,6 +94,24 @@ public class ExpParserTest {
     }
 
     @Test
+    public void arrowReturnsParenthesizedObject() {
+        checkExp("const f = x => ({value: x}); f(7);", Map.of("value", 7));
+        checkExp("const f = (x) => ({value: x}); f(7);", Map.of("value", 7));
+    }
+
+    @Test
+    public void destructuringArrowReturnsParenthesizedObject() {
+        checkExp("""
+                const dimension = ({name, caption}) => ({
+                    name,
+                    caption,
+                    label: caption.toUpperCase()
+                });
+                dimension({name: 'district', caption: 'area'});
+                """, Map.of("name", "district", "caption", "area", "label", "AREA"));
+    }
+
+    @Test
     public void testNf2() {
         checkExp("let a = a=>{'b'};a();", "b");
     }
